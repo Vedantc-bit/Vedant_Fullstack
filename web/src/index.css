@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-midnight text-gray-200 antialiased overflow-hidden h-screen w-screen selection:bg-accent-purple selection:text-white;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(123, 66, 255, 0.05), transparent 30%),
+      radial-gradient(circle at 85% 30%, rgba(74, 144, 226, 0.05), transparent 30%);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel border border-panel-border backdrop-blur-md rounded-xl shadow-lg;
+  }
+  
+  .btn-primary {
+    @apply w-full py-3 px-4 bg-gradient-to-r from-[#2c1851] to-[#3a206a] hover:from-[#3a206a] hover:to-[#4a2b8a] text-purple-200 border border-purple-500/30 rounded-lg text-sm font-semibold tracking-wide transition-all shadow-[0_0_15px_rgba(123,66,255,0.15)] hover:shadow-[0_0_20px_rgba(123,66,255,0.3)];
+  }
+
+  .nav-item {
+    @apply flex items-center space-x-3 px-4 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:text-gray-100 hover:bg-white/5 transition-colors cursor-pointer;
+  }
+  
+  .nav-item.active {
+    @apply bg-accent-blue/10 text-accent-blue border border-accent-blue/20 shadow-[inset_0_0_10px_rgba(74,144,226,0.1)];
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
